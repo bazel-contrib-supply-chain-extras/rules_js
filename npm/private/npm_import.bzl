@@ -457,6 +457,17 @@ def {bin_name}_binary(name, **kwargs):
 """
 
 _JS_PACKAGE_TMPL = """
+load("@package_metadata//rules:package_metadata.bzl", "package_metadata")
+package(
+    default_applicable_licenses = [":package_metadata"],
+)
+
+package_metadata(
+    name = "package_metadata",
+    purl = "pkg:npm/{package}@{version}",
+    visibility = ["//visibility:public"],
+)
+
 _npm_package_internal(
     name = "pkg",
     src = ":{package_src}",
